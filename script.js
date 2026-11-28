@@ -1,0 +1,6 @@
+document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
+const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');
+if(toggle&&nav){toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close menu':'Open menu');});}
+document.querySelectorAll('[data-demo-form]').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const msg=form.querySelector('.form-message');if(msg)msg.textContent='Thank you! This is a preview only. Connect a secure form service to receive submissions.';if(form.closest('.account-panel')){const dash=form.parentElement.querySelector('.demo-dashboard');if(dash)dash.hidden=false;}}));
+const search=document.querySelector('#article-search');
+if(search){search.addEventListener('input',()=>{const q=search.value.toLowerCase().trim();let count=0;document.querySelectorAll('#article-grid [data-search]').forEach(card=>{const show=card.dataset.search.includes(q)||card.textContent.toLowerCase().includes(q);card.hidden=!show;if(show)count++;});const m=document.querySelector('#search-message');m.textContent=count?'': 'No matching articles found.';});}
